@@ -1,12 +1,18 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="PixelGear eSports Store - Loja de produtos para gamers e entusiastas de eSports.">
     <meta name="keywords" content="PixelGear, eSports, loja de produtos, gamers, acessórios, periféricos, camisetas, mousepads, headsets">
     <meta name="author" content="PixelGear eSports Store">
+
+    <!-- Fontes do Google: Orbitron (títulos) e Inter (textos) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Orbitron:wght@600;800&amp;display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css">
 
@@ -14,29 +20,38 @@
 </head>
 
 <body>
+
+    <!-- Cabeçalho principal -->
     <header class="topo">
+
         <p class="marca">PIXEL<span>GEAR</span></p>
-      <!-- nav serve para criar uma navegação principal -->
-       <!-- a href # serve para criar um link para uma âncora na mesma página -->
-        <!--- header class serve para criar um cabeçalho -->
+
+        <!-- Navegação principal -->
         <nav aria-label="Navegação principal">
             <a href="#inicio">Início</a>
             <a href="#produtos">Produtos</a>
+            <a href="#tabela">Tabela</a>
+            <a href="#orcamento">Orçamento</a>
             <a href="#sobre">Sobre nós</a>
             <a href="#contato">Contato</a>
-            <a href = "#tabela">Tabela</a>
         </nav>
+
     </header>
 
     <main>
-        <!-- section id serve para criar uma seção com um identificador único   -->
-         <!-- class serve para criar uma classe -->
+
+        <!-- SEÇÃO INÍCIO -->
         <section id="inicio" class="inicio">
-            <p class="etiqueta">Equipamentos para quem joga no próximo nível</p>
+
+            <p class="etiqueta">
+                Equipamentos para quem joga no próximo nível
+            </p>
 
             <h1>PixelGear eSports Store</h1>
 
-            <h2>Onde a alta performance e a paixão pelos games se encontram.</h2>
+            <h2>
+                Onde a alta performance e a paixão pelos games se encontram.
+            </h2>
 
             <p>
                 Monte seu setup com PCs de alto desempenho,
@@ -44,19 +59,37 @@
                 para cada partida.
             </p>
 
-            <a class="botao" href="#produtos">Confira nossos produtos</a>
+            <a class="botao" href="#produtos">
+                Confira nossos produtos
+            </a>
+
         </section>
 
+
+        <!-- SEÇÃO PRODUTOS -->
         <section id="produtos" class="secao">
+
             <header class="titulo-secao">
+
                 <p class="etiqueta">SELEÇÃO PIXELGEAR</p>
+
                 <h2>Destaques da loja</h2>
-                <p>Confira nossos equipamentos para o mundo gamer.</p>
+
+                <p>
+                    Confira nossos equipamentos para o mundo gamer.
+                </p>
+
             </header>
 
+
+            <!-- Produtos disponíveis -->
             <div class="grade-produtos">
+
+                <!-- Produto 1 -->
                 <article class="produto">
-                    <img src="imagens/teclado.jpg" alt="Teclado mecânico RGB">
+
+                    <img src="imagens/teclado.jpg"
+                        alt="Teclado mecânico RGB">
 
                     <h3>Teclado Mecânico RGB</h3>
 
@@ -67,12 +100,17 @@
 
                     <p class="preco">R$ 499,90</p>
 
-                    <a class="botao" href="#contato">Comprar</a>
+                    <a class="botao" href="#orcamento">Comprar</a>
+
                 </article>
-                <!-- article serve para criar um artigo -->
+
+
+                <!-- Produto 2 -->
                 <article class="produto">
-                    <img src="imagens/mouse.jpg" alt="Mouse gamer ergonômico">
-                    
+
+                    <img src="imagens/mouse.jpg"
+                        alt="Mouse gamer ergonômico">
+
                     <h3>Mouse Gamer Ergonômico</h3>
 
                     <p>
@@ -82,111 +120,355 @@
 
                     <p class="preco">R$ 299,90</p>
 
-                    <a class="botao" href="#contato">Comprar</a>
+                    <a class="botao" href="#orcamento">Comprar</a>
+
                 </article>
 
-        <article class="produto">
-    <img src="imagens/fone.jpg" alt="Headset gamer com som surround">
 
-    <h3>Headset Gamer Surround</h3>
+                <!-- Produto 3 -->
+                <article class="produto">
 
-    <p>
-        Headset com som surround 7.1, microfone removível
-        e conforto para longas sessões de jogo.
-        Tecnologia de refrigeração líquida H<sub>2</sub>O.
-    </p>
+                    <img src="imagens/fone.jpg"
+                        alt="Headset gamer com som surround">
 
-    <p class="preco">R$ 399,90</p>
+                    <h3>Headset Gamer Surround</h3>
 
-    <a class="botao" href="#contato">Comprar</a>
-</article>
+                    <p>
+                        Headset com som surround 7.1, microfone removível
+                        e conforto para longas sessões de jogo.
+                        Tecnologia de refrigeração líquida H<sub>2</sub>O.
+                    </p>
+
+                    <p class="preco">R$ 399,90</p>
+
+                    <a class="botao" href="#orcamento">Comprar</a>
+
+                </article>
+
+            </div>
+
             <p class="observacao">
                 *Todos os preços são fictícios e apenas para fins de demonstração.
             </p>
+
         </section>
-             <div class = "tabela" id = "tabela">
-<body>
-    <h1>Tabela de Produtos - PixelGear eSports Store</h1>
-    <table border ="1">
-        <!-- tr serve para criar uma linha na tabela -->
-         <!-- th serve para criar um cabeçalho na tabela -->
-          <!-- td serve para criar uma célula na tabela -->
-        <tr>
-            <th>Produto</th>
-            <th>Modelo</th>
-            <th>Tipo</th>
-            <th>Iluminação</th>
-            <th>Preço</th>
-        </tr>
-        <tr>
-            <td>Teclado Mecânico</td>
-            <td>RGB Pro</td>
-            <td>Mecânico</td>
-            <td>RGB</td>
-            <td>R$ 499,90</td
->
-        </tr>
-        <tr>
-            <td>Mouse Gamer</td>
-            <td>Ergo X</td>
-            <td>Óptico</td>
-            <td>RGB</td>
-            <td>R$ 299,90</td>
-        </tr>
-        <tr>
-            <td>Headset Gamer</td>
-            <td>Surround 7.1</td>
-            <td>Over-ear</td>
-            <td>RGB</td>
-            <td>R$ 399,90</td>
-        </tr>
-            
-    </table>
-</body>
-                </table>
-    
-             </div>
-             <fieldset>
-                 <h2>Produtos</h2>
-	
-	<hr>
-	
 
-<!-- Grupo 1: Selecione o produto -->
-<fieldset>
-    <legend><strong>1. Selecione o Produto</strong></legend>
 
-    <p>
-        <label for="produtos">Produto desejado: *</label><br>
-        <select id="produtos" name="produtos" required>
-            <option value="">Selecione um produto</option>
-            <option value="teclado">Teclado Mecânico RGB</option>
-            <option value="mouse">Mouse Gamer Ergonômico</option>
-            <option value="headset">Headset Gamer Surround</option>
-        </select>
-    </p>
-    <!-- Objetivo do produto-->
-    <p>
-        <label for="objetivo">Objetivo do produto: *</label><br>
-        <select id="objetivo" name="objetivo" required>
-            <option value="">Selecione o objetivo</option>
-            <option value="jogos">Jogos</option>
-            <option value="trabalho">Trabalho</option>
-            <option value="streaming">Streaming</option>
-        </select>
-</fieldset>
+        <!-- SEÇÃO TABELA DE PRODUTOS -->
+        <section class="secao tabela" id="tabela">
 
-        <section id="sobre" class="secao">
             <header class="titulo-secao">
-                <p class="etiqueta">SOBRE NÓS</p>
-                <h2>Quem somos</h2>
-                <p>Conheça a PixelGear eSports Store e nossa paixão por games.</p>
+
+                <p class="etiqueta">INFORMAÇÕES DOS PRODUTOS</p>
+
+                <h2>Tabela de Produtos - PixelGear eSports Store</h2>
+
+                <p>
+                    Compare as características dos nossos equipamentos.
+                </p>
+
             </header>
 
+            <table>
+
+                <caption>Catálogo de produtos PixelGear</caption>
+
+                <!-- Cabeçalho da tabela -->
+                <thead>
+                    <tr>
+                        <th scope="col">Produto</th>
+                        <th scope="col">Modelo</th>
+                        <th scope="col">Tipo</th>
+                        <th scope="col">Iluminação</th>
+                        <th scope="col">Preço</th>
+                    </tr>
+                </thead>
+
+                <!-- Dados da tabela -->
+                <tbody>
+
+                    <tr>
+                        <td>Teclado Mecânico</td>
+                        <td>RGB Pro</td>
+                        <td>Mecânico</td>
+                        <td>RGB</td>
+                        <td>R$ 499,90</td>
+                    </tr>
+
+                    <tr>
+                        <td>Mouse Gamer</td>
+                        <td>Ergo X</td>
+                        <td>Óptico</td>
+                        <td>RGB</td>
+                        <td>R$ 299,90</td>
+                    </tr>
+
+                    <tr>
+                        <td>Headset Gamer</td>
+                        <td>Surround 7.1</td>
+                        <td>Over-ear</td>
+                        <td>RGB</td>
+                        <td>R$ 399,90</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </section>
+
+
+        <!-- SEÇÃO DE ORÇAMENTO E PERSONALIZAÇÃO (formulário completo da Etapa 4) -->
+        <section class="secao" id="orcamento">
+
+            <header class="titulo-secao">
+
+                <p class="etiqueta">PERSONALIZE SUA ESCOLHA</p>
+
+                <h2>Preferências e orçamento</h2>
+
+                <p>
+                    Informe seus dados, escolha o produto e solicite seu orçamento.
+                </p>
+
+            </header>
+
+            <!-- Um único formulário reúne todos os fieldsets -->
+            <form id="formulario-orcamento" action="#orcamento" method="post" enctype="multipart/form-data">
+
+                <!-- Fieldset 1: coleta de dados do usuário -->
+                <fieldset>
+
+                    <legend><strong>Seus dados</strong></legend>
+
+                    <p>
+                        <label for="nome">Nome completo:</label>
+                        <input type="text" id="nome" name="nome" autocomplete="name"
+                            placeholder="Digite seu nome" required>
+                    </p>
+
+                    <p>
+                        <label for="email">E-mail:</label>
+                        <input type="email" id="email" name="email" autocomplete="email"
+                            placeholder="voce@email.com" required>
+                    </p>
+
+                    <p>
+                        <label for="telefone">Telefone:</label>
+                        <input type="tel" id="telefone" name="telefone" autocomplete="tel"
+                            placeholder="(19) 99999-9999">
+                    </p>
+
+                    <p>
+                        <label for="cidade">Cidade:</label>
+                        <input type="text" id="cidade" name="cidade" autocomplete="address-level2"
+                            placeholder="Sua cidade">
+                    </p>
+
+                </fieldset>
+
+
+                <!-- Fieldset 2: listas de menu (select) -->
+                <fieldset>
+
+                    <legend><strong>Selecione seu produto</strong></legend>
+
+                    <p>
+                        <label for="produto">Produto desejado:</label>
+
+                        <select id="produto" name="produto" required>
+
+                            <option value="">Selecione um produto</option>
+
+                            <option value="teclado">
+                                Teclado Mecânico RGB
+                            </option>
+
+                            <option value="mouse">
+                                Mouse Gamer Ergonômico
+                            </option>
+
+                            <option value="headset">
+                                Headset Gamer Surround
+                            </option>
+
+                            <option value="pc">
+                                PC Gamer personalizado
+                            </option>
+
+                        </select>
+                    </p>
+
+                    <p>
+                        <label for="faixa">Faixa de investimento:</label>
+
+                        <select id="faixa" name="faixa">
+
+                            <option value="">Selecione uma faixa</option>
+                            <option value="ate500">Até R$ 500</option>
+                            <option value="ate1500">De R$ 500 a R$ 1.500</option>
+                            <option value="ate5000">De R$ 1.500 a R$ 5.000</option>
+                            <option value="acima5000">Acima de R$ 5.000</option>
+
+                        </select>
+                    </p>
+
+                </fieldset>
+
+
+                <!-- Fieldset 3: botões de rádio (escolha única) -->
+                <fieldset>
+
+                    <legend><strong>Finalidade de utilização</strong></legend>
+
+                    <p>
+                        <input type="radio" id="jogos"
+                            name="objetivo" value="jogos" checked>
+                        <label for="jogos">Jogos</label>
+                    </p>
+
+                    <p>
+                        <input type="radio" id="trabalho"
+                            name="objetivo" value="trabalho">
+                        <label for="trabalho">Trabalho</label>
+                    </p>
+
+                    <p>
+                        <input type="radio" id="streaming"
+                            name="objetivo" value="streaming">
+                        <label for="streaming">Streaming</label>
+                    </p>
+
+                </fieldset>
+
+
+                <!-- Fieldset 4: checkboxes (múltiplas escolhas) -->
+                <fieldset>
+
+                    <legend><strong>Serviços e adicionais desejados</strong></legend>
+
+                    <p>
+                        <input type="checkbox" id="garantia"
+                            name="adicionais" value="garantia">
+                        <label for="garantia">Garantia estendida</label>
+                    </p>
+
+                    <p>
+                        <input type="checkbox" id="montagem"
+                            name="adicionais" value="montagem">
+                        <label for="montagem">Montagem e instalação</label>
+                    </p>
+
+                    <p>
+                        <input type="checkbox" id="frete"
+                            name="adicionais" value="frete">
+                        <label for="frete">Frete expresso</label>
+                    </p>
+
+                    <p>
+                        <input type="checkbox" id="ofertas"
+                            name="adicionais" value="ofertas">
+                        <label for="ofertas">Receber ofertas por e-mail</label>
+                    </p>
+
+                </fieldset>
+
+
+                <!-- Fieldset 5: textarea para personalização e dúvidas -->
+                <fieldset>
+
+                    <legend><strong>Personalização e dúvidas</strong></legend>
+
+                    <p>
+                        <label for="duvidas">
+                            Personalize seu PC Gamer ou tire dúvidas sobre produtos e serviços:
+                        </label>
+
+                        <textarea
+                            id="duvidas"
+                            name="duvidas"
+                            placeholder="Digite aqui suas sugestões ou dúvidas..."
+                            rows="5"
+                            cols="50"></textarea>
+                    </p>
+
+                </fieldset>
+
+
+                <!-- Fieldset 6: envio de arquivos -->
+                <fieldset>
+
+                    <legend><strong>Enviar arquivos</strong></legend>
+
+                    <p>
+                        <label for="arquivos">
+                            Anexe uma lista de peças, print ou documento:
+                        </label>
+
+                        <input type="file" id="arquivos" name="arquivos" multiple>
+                    </p>
+
+                    <!-- Botão para enviar arquivos -->
+                    <button type="button" id="btn-arquivos" class="btn-arquivos">
+                        Enviar arquivos
+                    </button>
+
+                    <p id="status-arquivos" aria-live="polite"></p>
+
+                </fieldset>
+
+
+                <!-- Botões de ação do formulário -->
+                <div class="botao-envio">
+
+                    <!-- Botão para resetar os campos -->
+                    <button type="reset" class="btn-limpar">
+                        Limpar campos
+                    </button>
+
+                    <!-- Botão para solicitar orçamento -->
+                    <button type="submit" class="btn-enviar">
+                        Solicitar orçamento
+                    </button>
+
+                </div>
+
+            </form>
+
+            <!-- Mensagem exibida após o envio -->
+            <p id="mensagem" hidden aria-live="polite">
+
+                Obrigado pelo contato!
+                Seu pedido de orçamento foi enviado com sucesso.
+
+            </p>
+
+        </section>
+
+
+        <!-- SEÇÃO SOBRE NÓS -->
+        <section id="sobre" class="secao">
+
+            <header class="titulo-secao">
+
+                <p class="etiqueta">CONHEÇA NOSSA HISTÓRIA</p>
+
+                <h2>Quem somos</h2>
+
+                <p>
+                    Conheça a PixelGear eSports Store e nossa paixão por games.
+                </p>
+
+            </header>
+
+
             <div class="sobre-nos">
-                <img src="imagens/sobre-nos.jpg" alt="Equipe da PixelGear eSports Store">
+
+                <img src="imagens/sobre-nos.jpg"
+                    alt="Equipe da PixelGear eSports Store">
 
                 <div class="descricao-sobre">
+
                     <p>
                         A PixelGear eSports Store é uma loja especializada
                         em equipamentos para gamers e entusiastas de eSports.
@@ -200,43 +482,128 @@
                         do mercado, garantindo que você encontre os melhores
                         produtos para o seu setup.
                     </p>
+
                 </div>
+
             </div>
 
+
+            <!-- Valores da empresa -->
             <div class="valores">
+
                 <h3>Nossos valores</h3>
 
                 <ul>
-                    <li>Qualidade: Oferecemos produtos de alta performance e durabilidade.</li>
-                    <li>Paixão: Somos gamers e entendemos as necessidades da comunidade.</li>
-                    <li>Inovação: Estamos sempre em busca das últimas tendências e tecnologias.</li>
-                    <li>Atendimento: Priorizamos a satisfação do cliente em todas as etapas da compra.</li>
+
+                    <li>
+                        Qualidade: Oferecemos produtos de alta performance e durabilidade.
+                    </li>
+
+                    <li>
+                        Paixão: Somos gamers e entendemos as necessidades da comunidade.
+                    </li>
+
+                    <li>
+                        Inovação: Estamos sempre em busca das últimas tendências e tecnologias.
+                    </li>
+
+                    <li>
+                        Atendimento: Priorizamos a satisfação do cliente em todas as etapas da compra.
+                    </li>
+
                 </ul>
+
             </div>
+
         </section>
 
-<section id="contato" class="secao">
-    <header class="titulo-secao">
-        <p class="etiqueta">FALE CONOSCO</p>
-        <h2>Entre em contato</h2>
-        <p>Estamos aqui para ajudar! Envie suas dúvidas ou sugestões.</p>
-    </header>
 
-    <p>
-        Tem alguma dúvida sobre nossos produtos?
-        Entre em contato com nossa equipe pelo WhatsApp.
-    </p>
+        <!-- SEÇÃO CONTATO -->
+        <section id="contato" class="secao">
 
-    <a class="botao"
-    href="https://wa.me/5519999999999"
-    target="_blank"
-    rel="noopener noreferrer">
-        Fale conosco pelo WhatsApp
-    </a>
-</section>
+            <header class="titulo-secao">
+
+                <p class="etiqueta">FALE CONOSCO</p>
+
+                <h2>Entre em contato</h2>
+
+                <p>
+                    Estamos aqui para ajudar! Envie suas dúvidas ou sugestões.
+                </p>
+
+            </header>
+
+            <p>
+                Tem alguma dúvida sobre nossos produtos?
+                Entre em contato com nossa equipe pelo WhatsApp.
+            </p>
+
+            <a class="botao"
+                href="https://wa.me/5519999999999"
+                target="_blank"
+                rel="noopener noreferrer">
+
+                Fale conosco pelo WhatsApp
+
+            </a>
+
+        </section>
 
     </main>
 
+
+    <!-- RODAPÉ -->
     <footer class="rodape">
-        <p>&copy; 2026 PixelGear eSports Store. Todos os direitos reservados.</p>
+
+        <p>
+            &copy; 2026 PixelGear eSports Store.
+            Todos os direitos reservados.
+        </p>
+
     </footer>
+
+
+    <!-- SCRIPT PARA O FORMULÁRIO -->
+    <script>
+
+        const formulario = document.getElementById("formulario-orcamento");
+        const campoArquivos = document.getElementById("arquivos");
+        const statusArquivos = document.getElementById("status-arquivos");
+
+        // Botão "Enviar arquivos": informa quantos arquivos foram anexados
+        document.getElementById("btn-arquivos").addEventListener("click", function () {
+
+            const total = campoArquivos.files.length;
+
+            if (total === 0) {
+                statusArquivos.textContent = "Nenhum arquivo selecionado.";
+            } else {
+                statusArquivos.textContent = total + " arquivo(s) enviado(s) com sucesso.";
+            }
+
+        });
+
+        // Botão "Limpar campos": também limpa a mensagem de status dos arquivos
+        formulario.addEventListener("reset", function () {
+            statusArquivos.textContent = "";
+        });
+
+        // Botão "Solicitar orçamento"
+        formulario.addEventListener("submit", function (event) {
+
+            // Impede o recarregamento da página
+            event.preventDefault();
+
+            // Esconde o formulário
+            formulario.hidden = true;
+
+            // Exibe a mensagem de confirmação
+            document.getElementById("mensagem").hidden = false;
+
+        });
+
+    </script>
+
+</body>
+
+</html>
