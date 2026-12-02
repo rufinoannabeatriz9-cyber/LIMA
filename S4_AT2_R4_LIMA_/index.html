@@ -1,179 +1,314 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="PixelGear eSports Store - Loja de produtos para gamers e entusiastas de eSports.">
+<meta name="keywords" content="PixelGear, eSports, loja de produtos, gamers, acessórios, periféricos, camisetas, mousepads, headsets">
+<meta name="author" content="PixelGear eSports Store">
+<title>PixelGear | High Performance Gaming</title>
 
-    <meta name="description" content="PixelGear eSports Store - Loja de produtos para gamers e entusiastas de eSports.">
-    <meta name="keywords" content="PixelGear, eSports, loja de produtos, gamers, acessórios, periféricos, camisetas, mousepads, headsets">
-    <meta name="author" content="PixelGear eSports Store">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Orbitron:wght@600;800;900&amp;display=swap" rel="stylesheet">
 
-    <!-- Fontes do Google: Orbitron (títulos) e Inter (textos) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Orbitron:wght@600;800&amp;display=swap" rel="stylesheet">
+<style>
+/* ===== BASE ===== */
+:root{
+    --fundo:#07070b; --painel:#0f0f17; --linha:#ffffff1a;
+    --texto:#f2f2f7; --suave:#9b9bb0;
+    --lima:#c8ff2e; --violeta:#7b4dff; --rosa:#ff3d81;
+    --titulo:'Orbitron',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+html{overflow-x:clip}
+body{background:var(--fundo);color:var(--texto);font:400 16px/1.65 'Inter',sans-serif;overflow-x:hidden}
+::selection{background:var(--lima);color:#000}
+img{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lima);outline-offset:4px}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--titulo);line-height:1.1}
 
-    <link rel="stylesheet" href="style.css">
+/* Granulado por cima de tudo */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:90;opacity:.07;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
-    <title>PixelGear | High Performance Gaming</title>
+/* ===== CARREGAMENTO ===== */
+.loader{position:fixed;inset:0;z-index:100;background:var(--lima);color:#000;display:none;align-items:flex-end;justify-content:space-between;padding:5vw;font-family:var(--titulo);transition:transform .9s cubic-bezier(.77,0,.18,1)}
+.js .loader{display:flex}
+.loader b{font-size:clamp(5rem,22vw,18rem);line-height:.8;font-weight:900}
+.loader.fim{transform:translateY(-101%)}
+
+/* ===== CURSOR ===== */
+.cursor{position:fixed;top:-100px;left:-100px;width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid #fff;border-radius:50%;pointer-events:none;z-index:95;mix-blend-mode:difference;display:none;transition:width .25s,height .25s,margin .25s,background .25s}
+.cursor.ativo{width:70px;height:70px;margin:-35px 0 0 -35px;background:#fff}
+@media (hover:hover) and (pointer:fine){.js .cursor{display:block}}
+
+/* ===== TOPO ===== */
+.progresso{position:fixed;top:0;left:0;height:3px;width:100%;background:linear-gradient(90deg,var(--violeta),var(--rosa),var(--lima));transform-origin:left;transform:scaleX(0);z-index:60}
+.topo{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:18px 5vw;transition:.35s}
+.topo.rolado{background:#07070bcc;backdrop-filter:blur(14px);border-bottom:1px solid var(--linha);padding-block:12px}
+.marca{font:900 1.2rem var(--titulo);letter-spacing:2px}
+.marca span{color:var(--lima)}
+nav{display:flex;gap:28px}
+nav a{text-decoration:none;font-size:.85rem;font-weight:600;color:var(--suave);position:relative;transition:color .3s}
+nav a::after{content:"";position:absolute;left:0;bottom:-4px;width:100%;height:2px;background:var(--lima);transform:scaleX(0);transform-origin:right;transition:transform .35s}
+nav a:hover,nav a.atual{color:var(--texto)}
+nav a:hover::after,nav a.atual::after{transform:scaleX(1);transform-origin:left}
+.menu{display:none;background:none;border:1px solid var(--linha);color:var(--texto);padding:8px 14px;font:600 .75rem var(--titulo);cursor:pointer}
+
+/* ===== BOTÕES ===== */
+.botao,.btn-enviar,.btn-limpar,.btn-arquivos{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:16px 30px;font:800 .78rem var(--titulo);letter-spacing:1px;text-transform:uppercase;text-decoration:none;cursor:pointer;border:1px solid var(--lima);background:var(--lima);color:#000;position:relative;overflow:hidden;isolation:isolate;
+    clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px);transition:color .3s}
+.botao::before,.btn-enviar::before,.btn-limpar::before,.btn-arquivos::before{content:"";position:absolute;inset:0;background:var(--violeta);z-index:-1;transform:translateY(102%);transition:transform .4s cubic-bezier(.7,0,.2,1)}
+.botao:hover,.btn-enviar:hover,.btn-limpar:hover,.btn-arquivos:hover{color:#fff}
+.botao:hover::before,.btn-enviar:hover::before,.btn-limpar:hover::before,.btn-arquivos:hover::before{transform:none}
+.btn-limpar,.btn-arquivos{background:#1b1b27;border-color:#1b1b27;color:var(--texto)}
+
+/* ===== INÍCIO ===== */
+.inicio{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:130px 5vw 80px;position:relative;overflow:hidden}
+#fundo-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.inicio::before{content:"";position:absolute;width:60vw;height:60vw;right:-15vw;top:-10vw;border-radius:50%;background:radial-gradient(circle,#7b4dff66,transparent 65%);z-index:-2;animation:flutua 9s ease-in-out infinite alternate}
+@keyframes flutua{to{transform:translate(-14vw,12vw) scale(1.2)}}
+.etiqueta{font:600 .72rem var(--titulo);letter-spacing:4px;text-transform:uppercase;color:var(--lima);margin-bottom:20px}
+.inicio h1{font-size:clamp(2.9rem,12.5vw,12rem);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:.9;margin-bottom:32px}
+.inicio h1 .linha{display:block;overflow:hidden;padding-block:.03em}
+.inicio h1 .linha>span{display:block;transition:transform 1.1s cubic-bezier(.19,1,.22,1)}
+.js .inicio h1 .linha>span{transform:translateY(110%)}
+.js body.pronto .inicio h1 .linha>span{transform:none}
+.inicio h1 .linha:nth-child(2)>span{color:transparent;-webkit-text-stroke:2px var(--texto);transition-delay:.12s}
+.inicio h1 .linha:nth-child(3){font-size:.34em;color:var(--lima);letter-spacing:.12em;margin-top:.4em}
+.inicio h1 .linha:nth-child(3)>span{transition-delay:.24s}
+.inicio-baixo{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.inicio h2{font:600 clamp(1.1rem,2vw,1.6rem)/1.4 'Inter',sans-serif;max-width:560px;margin-bottom:12px}
+.inicio-baixo p{color:var(--suave);max-width:500px}
+
+/* ===== FAIXA CORRENDO ===== */
+.faixa-texto{background:var(--lima);color:#000;overflow:hidden;white-space:nowrap;padding:18px 0;transform:rotate(-2deg) scale(1.03);position:relative;z-index:2}
+.faixa-texto div{display:inline-flex;animation:corre 22s linear infinite}
+.faixa-texto span{font:900 1.4rem var(--titulo);text-transform:uppercase;padding-right:40px}
+@keyframes corre{to{transform:translateX(-50%)}}
+
+/* ===== SEÇÕES ===== */
+.secao{padding:140px 5vw;max-width:1440px;margin:0 auto}
+.titulo-secao{margin-bottom:64px}
+.titulo-secao h2{font-size:clamp(2rem,6vw,5rem);text-transform:uppercase;font-weight:900;max-width:1000px;margin-bottom:18px}
+.titulo-secao p:last-child{color:var(--suave)}
+.js .revela{opacity:0;transform:translateY(60px);transition:opacity .9s,transform .9s cubic-bezier(.19,1,.22,1)}
+.js .revela.visivel{opacity:1;transform:none}
+
+/* ===== PRODUTOS ===== */
+.grade-produtos{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:24px;perspective:1200px}
+.produto{--x:50%;--y:50%;--cor:var(--lima);background:var(--painel);border:1px solid var(--linha);border-radius:22px;padding:18px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.produto:nth-child(2){--cor:var(--violeta)}
+.produto:nth-child(3){--cor:var(--rosa)}
+.produto::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(420px circle at var(--x) var(--y),color-mix(in srgb,var(--cor) 22%,transparent),transparent 60%)}
+.produto:hover::after{opacity:1}
+.js .produto.visivel{transition:opacity .9s,transform .25s ease-out}
+.vitrine{aspect-ratio:1/1;border-radius:14px;overflow:hidden;position:relative;display:grid;place-items:center;margin-bottom:24px;background:radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--cor) 35%,#12121c),#0a0a11 70%)}
+.vitrine svg{width:76%;fill:none;stroke:var(--cor);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 14px var(--cor))}
+.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.produto:hover img{transform:scale(1.08)}
+.produto h3{font-size:1.15rem;margin-bottom:12px}
+.produto>p{color:var(--suave);font-size:.92rem}
+.produto .preco{font:800 1.9rem var(--titulo);color:var(--texto);margin:auto 0 18px;padding-top:24px}
+.produto .botao{position:relative;z-index:1}
+.observacao{color:var(--suave);font-size:.8rem;margin-top:24px}
+
+/* ===== TABELA ===== */
+.rolagem{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:640px;text-align:left}
+caption{text-align:left;color:var(--suave);font-size:.8rem;padding-bottom:16px}
+th{font:600 .7rem var(--titulo);letter-spacing:3px;text-transform:uppercase;color:var(--lima);padding:16px;border-bottom:1px solid var(--lima)}
+td{padding:30px 16px;border-bottom:1px solid var(--linha)}
+td:first-child{font:600 1.1rem var(--titulo)}
+tbody tr{transition:background .3s,color .3s}
+tbody tr:hover{background:var(--lima);color:#000}
+
+/* ===== FORMULÁRIO ===== */
+form{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+fieldset{border:1px solid var(--linha);border-radius:20px;padding:28px;background:var(--painel);min-width:0;transition:border-color .3s}
+fieldset:focus-within{border-color:var(--lima)}
+fieldset:nth-of-type(5){grid-column:1/-1}
+fieldset:nth-of-type(6){grid-column:1/-1}
+legend{padding:0 10px;font:600 .85rem var(--titulo)}
+fieldset p{margin-top:16px}
+label{font-size:.85rem;color:var(--suave)}
+input:not([type=radio]):not([type=checkbox]):not([type=file]),select,textarea{width:100%;background:transparent;border:0;border-bottom:1px solid #ffffff33;color:var(--texto);font:inherit;padding:10px 0;transition:border-color .3s}
+input:focus,select:focus,textarea:focus{border-color:var(--lima)!important}
+select option{background:var(--painel)}
+textarea{resize:vertical}
+/* Rádios e checkboxes em formato de etiqueta */
+.opcoes{display:flex;flex-wrap:wrap;gap:10px;padding-top:8px}
+.opcoes p{position:relative;margin:8px 0 0}
+.opcoes input{position:absolute;opacity:0}
+.opcoes label{display:block;padding:11px 20px;border:1px solid #ffffff33;border-radius:99px;cursor:pointer;transition:.25s}
+.opcoes label:hover{border-color:var(--lima);color:var(--texto)}
+.opcoes input:checked+label{background:var(--lima);border-color:var(--lima);color:#000;font-weight:700}
+.opcoes input:focus-visible+label{outline:2px solid #fff;outline-offset:3px}
+input[type=file]{display:block;width:100%;margin:12px 0 18px;padding:28px;border:1px dashed #ffffff40;border-radius:14px;color:var(--suave)}
+input[type=file]::file-selector-button{background:var(--texto);border:0;padding:8px 16px;border-radius:99px;font-weight:700;margin-right:14px;cursor:pointer}
+#status-arquivos{color:var(--lima);font-size:.85rem}
+.botao-envio{grid-column:1/-1;display:flex;justify-content:flex-end;gap:14px;flex-wrap:wrap;margin-top:12px}
+#mensagem{font:800 clamp(1.4rem,3vw,2.4rem)/1.35 var(--titulo);padding:70px 6vw;border-radius:24px;background:var(--lima);color:#000;text-align:center}
+
+/* ===== SOBRE ===== */
+.sobre-nos{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center}
+.sobre-nos .vitrine{--cor:var(--violeta);aspect-ratio:4/3;margin:0}
+.sobre-nos .vitrine b{font:900 clamp(4rem,10vw,9rem) var(--titulo);color:transparent;-webkit-text-stroke:2px var(--lima)}
+.descricao-sobre p{font-size:clamp(1.05rem,1.6vw,1.4rem);margin-bottom:24px}
+.valores{margin-top:100px}
+.valores h3{font-size:1.4rem;margin-bottom:30px}
+.valores ul{list-style:none;counter-reset:v}
+.valores li{counter-increment:v;display:flex;gap:40px;align-items:center;padding:30px 0;border-top:1px solid var(--linha);font-size:clamp(1rem,2vw,1.5rem);transition:padding .35s,color .35s}
+.valores li::before{content:"0" counter(v);font:800 .85rem var(--titulo);color:var(--lima)}
+.valores li:hover{padding-left:24px;color:var(--lima)}
+
+/* ===== CONTATO E RODAPÉ ===== */
+#contato{text-align:center}
+#contato .titulo-secao h2,#contato .titulo-secao{margin-inline:auto}
+#contato>p{margin-bottom:30px;color:var(--suave)}
+.rodape{border-top:1px solid var(--linha);padding:60px 5vw 30px;text-align:center;color:var(--suave);font-size:.85rem;overflow:hidden}
+.gigante{font:900 10.5vw/1 var(--titulo);color:transparent;-webkit-text-stroke:1px #ffffff40;margin-bottom:30px;white-space:nowrap}
+
+/* ===== RESPONSIVO ===== */
+@media (max-width:880px){
+    .menu{display:block}
+    .inicio h1{font-size:17.5vw}
+    .etiqueta{letter-spacing:2px}
+    nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;background:var(--fundo);padding:24px 5vw;border-bottom:1px solid var(--linha);display:none}
+    nav.aberto{display:flex}
+    html:not(.js) .menu{display:none}
+    form,.sobre-nos{grid-template-columns:1fr}
+    .secao{padding-block:90px}
+    .valores li{gap:18px}
+}
+@media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
 
-    <!-- Cabeçalho principal -->
-    <header class="topo">
+<div class="loader" aria-hidden="true"><span>PIXELGEAR</span><b id="contador">0</b></div>
+<div class="cursor" aria-hidden="true"></div>
+<div class="progresso" aria-hidden="true"></div>
 
-        <p class="marca">PIXEL<span>GEAR</span></p>
+<!-- Cabeçalho principal -->
+<header class="topo">
+    <p class="marca">PIXEL<span>GEAR</span></p>
+    <button type="button" class="menu" aria-expanded="false" aria-controls="navegacao">MENU</button>
+    <nav id="navegacao" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Produtos</a>
+        <a href="#tabela">Tabela</a>
+        <a href="#orcamento">Orçamento</a>
+        <a href="#sobre">Sobre nós</a>
+        <a href="#contato">Contato</a>
+    </nav>
+</header>
 
-        <!-- Navegação principal -->
-        <nav aria-label="Navegação principal">
-            <a href="#inicio">Início</a>
-            <a href="#produtos">Produtos</a>
-            <a href="#tabela">Tabela</a>
-            <a href="#orcamento">Orçamento</a>
-            <a href="#sobre">Sobre nós</a>
-            <a href="#contato">Contato</a>
-        </nav>
+<main>
 
-    </header>
-
-    <main>
-
-        <!-- SEÇÃO INÍCIO -->
-        <section id="inicio" class="inicio">
-
-            <p class="etiqueta">
-                Equipamentos para quem joga no próximo nível
-            </p>
-
-            <h1>PixelGear eSports Store</h1>
-
-            <h2>
-                Onde a alta performance e a paixão pelos games se encontram.
-            </h2>
-
-            <p>
-                Monte seu setup com PCs de alto desempenho,
-                periféricos precisos e acessórios preparados
-                para cada partida.
-            </p>
-
-            <a class="botao" href="#produtos">
-                Confira nossos produtos
-            </a>
-
-        </section>
-
-
-        <!-- SEÇÃO PRODUTOS -->
-        <section id="produtos" class="secao">
-
-            <header class="titulo-secao">
-
-                <p class="etiqueta">SELEÇÃO PIXELGEAR</p>
-
-                <h2>Destaques da loja</h2>
-
-                <p>
-                    Confira nossos equipamentos para o mundo gamer.
-                </p>
-
-            </header>
-
-
-            <!-- Produtos disponíveis -->
-            <div class="grade-produtos">
-
-                <!-- Produto 1 -->
-                <article class="produto">
-
-                    <img src="imagens/teclado.jpg"
-                        alt="Teclado mecânico RGB">
-
-                    <h3>Teclado Mecânico RGB</h3>
-
-                    <p>
-                        Teclado mecânico com iluminação RGB personalizável
-                        e switches de alta performance.
-                    </p>
-
-                    <p class="preco">R$ 499,90</p>
-
-                    <a class="botao" href="#orcamento">Comprar</a>
-
-                </article>
-
-
-                <!-- Produto 2 -->
-                <article class="produto">
-
-                    <img src="imagens/mouse.jpg"
-                        alt="Mouse gamer ergonômico">
-
-                    <h3>Mouse Gamer Ergonômico</h3>
-
-                    <p>
-                        Mouse com design ergonômico, sensor de alta
-                        precisão e botões programáveis.
-                    </p>
-
-                    <p class="preco">R$ 299,90</p>
-
-                    <a class="botao" href="#orcamento">Comprar</a>
-
-                </article>
-
-
-                <!-- Produto 3 -->
-                <article class="produto">
-
-                    <img src="imagens/fone.jpg"
-                        alt="Headset gamer com som surround">
-
-                    <h3>Headset Gamer Surround</h3>
-
-                    <p>
-                        Headset com som surround 7.1, microfone removível
-                        e conforto para longas sessões de jogo.
-                        Tecnologia de refrigeração líquida H<sub>2</sub>O.
-                    </p>
-
-                    <p class="preco">R$ 399,90</p>
-
-                    <a class="botao" href="#orcamento">Comprar</a>
-
-                </article>
-
+    <!-- SEÇÃO INÍCIO -->
+    <section id="inicio" class="inicio">
+        <canvas id="fundo-canvas" aria-hidden="true"></canvas>
+        <p class="etiqueta">Equipamentos para quem joga no próximo nível</p>
+        <h1>
+            <span class="linha"><span>Pixel</span></span>
+            <span class="linha"><span>Gear</span></span>
+            <span class="linha"><span>eSports Store</span></span>
+        </h1>
+        <div class="inicio-baixo">
+            <div>
+                <h2>Onde a alta performance e a paixão pelos games se encontram.</h2>
+                <p>Monte seu setup com PCs de alto desempenho, periféricos precisos e acessórios preparados para cada partida.</p>
             </div>
+            <a class="botao magnetico" href="#produtos">Confira nossos produtos ↓</a>
+        </div>
+    </section>
 
-            <p class="observacao">
-                *Todos os preços são fictícios e apenas para fins de demonstração.
-            </p>
+    <div class="faixa-texto" aria-hidden="true">
+        <div>
+            <span>Alta performance ✦ Setup gamer ✦ eSports ✦ Próximo nível ✦</span>
+            <span>Alta performance ✦ Setup gamer ✦ eSports ✦ Próximo nível ✦</span>
+        </div>
+    </div>
 
-        </section>
+    <!-- SEÇÃO PRODUTOS -->
+    <section id="produtos" class="secao">
+        <header class="titulo-secao revela">
+            <p class="etiqueta">Seleção PixelGear</p>
+            <h2>Destaques da loja</h2>
+            <p>Confira nossos equipamentos para o mundo gamer.</p>
+        </header>
 
+        <div class="grade-produtos">
 
-        <!-- SEÇÃO TABELA DE PRODUTOS -->
-        <section class="secao tabela" id="tabela">
+            <article class="produto revela">
+                <div class="vitrine">
+                    <svg viewBox="0 0 200 120" aria-hidden="true">
+                        <rect x="10" y="25" width="180" height="70" rx="10"/>
+                        <path d="M25 42h8M45 42h8M65 42h8M85 42h8M105 42h8M125 42h8M145 42h8M165 42h10M25 60h14M52 60h8M72 60h8M92 60h8M112 60h8M132 60h8M155 60h20M25 78h20M60 78h80M155 78h20"/>
+                    </svg>
+                    <img src="imagens/teclado.jpg" alt="Teclado mecânico RGB">
+                </div>
+                <h3>Teclado Mecânico RGB</h3>
+                <p>Teclado mecânico com iluminação RGB personalizável e switches de alta performance.</p>
+                <p class="preco">R$ 499,90</p>
+                <a class="botao" href="#orcamento" data-produto="teclado">Comprar</a>
+            </article>
 
-            <header class="titulo-secao">
+            <article class="produto revela">
+                <div class="vitrine">
+                    <svg viewBox="0 0 200 200" aria-hidden="true">
+                        <path d="M100 25c35 0 52 28 52 72 0 48-22 78-52 78s-52-30-52-78c0-44 17-72 52-72zM100 25v60M48 95c30-12 74-12 104 0"/>
+                        <rect x="93" y="45" width="14" height="28" rx="7"/>
+                    </svg>
+                    <img src="imagens/mouse.jpg" alt="Mouse gamer ergonômico">
+                </div>
+                <h3>Mouse Gamer Ergonômico</h3>
+                <p>Mouse com design ergonômico, sensor de alta precisão e botões programáveis.</p>
+                <p class="preco">R$ 299,90</p>
+                <a class="botao" href="#orcamento" data-produto="mouse">Comprar</a>
+            </article>
 
-                <p class="etiqueta">INFORMAÇÕES DOS PRODUTOS</p>
+            <article class="produto revela">
+                <div class="vitrine">
+                    <svg viewBox="0 0 200 200" aria-hidden="true">
+                        <path d="M40 120V95a60 60 0 0 1 120 0v25M160 148c0 22-20 30-50 28"/>
+                        <rect x="30" y="105" width="30" height="55" rx="12"/>
+                        <rect x="140" y="105" width="30" height="55" rx="12"/>
+                        <circle cx="102" cy="176" r="8"/>
+                    </svg>
+                    <img src="imagens/fone.jpg" alt="Headset gamer com som surround">
+                </div>
+                <h3>Headset Gamer Surround</h3>
+                <p>Headset com som surround 7.1, microfone removível e conforto para longas sessões de jogo. Tecnologia de refrigeração líquida H<sub>2</sub>O.</p>
+                <p class="preco">R$ 399,90</p>
+                <a class="botao" href="#orcamento" data-produto="headset">Comprar</a>
+            </article>
 
-                <h2>Tabela de Produtos - PixelGear eSports Store</h2>
+        </div>
+        <p class="observacao">*Todos os preços são fictícios e apenas para fins de demonstração.</p>
+    </section>
 
-                <p>
-                    Compare as características dos nossos equipamentos.
-                </p>
+    <!-- SEÇÃO TABELA DE PRODUTOS -->
+    <section class="secao tabela" id="tabela">
+        <header class="titulo-secao revela">
+            <p class="etiqueta">Informações dos produtos</p>
+            <h2>Tabela de Produtos - PixelGear eSports Store</h2>
+            <p>Compare as características dos nossos equipamentos.</p>
+        </header>
 
-            </header>
-
+        <div class="rolagem revela">
             <table>
-
                 <caption>Catálogo de produtos PixelGear</caption>
-
-                <!-- Cabeçalho da tabela -->
                 <thead>
                     <tr>
                         <th scope="col">Produto</th>
@@ -183,427 +318,323 @@
                         <th scope="col">Preço</th>
                     </tr>
                 </thead>
-
-                <!-- Dados da tabela -->
                 <tbody>
-
-                    <tr>
-                        <td>Teclado Mecânico</td>
-                        <td>RGB Pro</td>
-                        <td>Mecânico</td>
-                        <td>RGB</td>
-                        <td>R$ 499,90</td>
-                    </tr>
-
-                    <tr>
-                        <td>Mouse Gamer</td>
-                        <td>Ergo X</td>
-                        <td>Óptico</td>
-                        <td>RGB</td>
-                        <td>R$ 299,90</td>
-                    </tr>
-
-                    <tr>
-                        <td>Headset Gamer</td>
-                        <td>Surround 7.1</td>
-                        <td>Over-ear</td>
-                        <td>RGB</td>
-                        <td>R$ 399,90</td>
-                    </tr>
-
+                    <tr><td>Teclado Mecânico</td><td>RGB Pro</td><td>Mecânico</td><td>RGB</td><td>R$ 499,90</td></tr>
+                    <tr><td>Mouse Gamer</td><td>Ergo X</td><td>Óptico</td><td>RGB</td><td>R$ 299,90</td></tr>
+                    <tr><td>Headset Gamer</td><td>Surround 7.1</td><td>Over-ear</td><td>RGB</td><td>R$ 399,90</td></tr>
                 </tbody>
-
             </table>
-
-        </section>
-
-
-        <!-- SEÇÃO DE ORÇAMENTO E PERSONALIZAÇÃO (formulário completo da Etapa 4) -->
-        <section class="secao" id="orcamento">
-
-            <header class="titulo-secao">
-
-                <p class="etiqueta">PERSONALIZE SUA ESCOLHA</p>
-
-                <h2>Preferências e orçamento</h2>
-
-                <p>
-                    Informe seus dados, escolha o produto e solicite seu orçamento.
-                </p>
-
-            </header>
-
-            <!-- Um único formulário reúne todos os fieldsets -->
-            <form id="formulario-orcamento" action="#orcamento" method="post" enctype="multipart/form-data">
-
-                <!-- Fieldset 1: coleta de dados do usuário -->
-                <fieldset>
-
-                    <legend><strong>Seus dados</strong></legend>
-
-                    <p>
-                        <label for="nome">Nome completo:</label>
-                        <input type="text" id="nome" name="nome" autocomplete="name"
-                            placeholder="Digite seu nome" required>
-                    </p>
-
-                    <p>
-                        <label for="email">E-mail:</label>
-                        <input type="email" id="email" name="email" autocomplete="email"
-                            placeholder="voce@email.com" required>
-                    </p>
-
-                    <p>
-                        <label for="telefone">Telefone:</label>
-                        <input type="tel" id="telefone" name="telefone" autocomplete="tel"
-                            placeholder="(19) 99999-9999">
-                    </p>
-
-                    <p>
-                        <label for="cidade">Cidade:</label>
-                        <input type="text" id="cidade" name="cidade" autocomplete="address-level2"
-                            placeholder="Sua cidade">
-                    </p>
-
-                </fieldset>
-
-
-                <!-- Fieldset 2: listas de menu (select) -->
-                <fieldset>
-
-                    <legend><strong>Selecione seu produto</strong></legend>
-
-                    <p>
-                        <label for="produto">Produto desejado:</label>
-
-                        <select id="produto" name="produto" required>
-
-                            <option value="">Selecione um produto</option>
-
-                            <option value="teclado">
-                                Teclado Mecânico RGB
-                            </option>
-
-                            <option value="mouse">
-                                Mouse Gamer Ergonômico
-                            </option>
-
-                            <option value="headset">
-                                Headset Gamer Surround
-                            </option>
-
-                            <option value="pc">
-                                PC Gamer personalizado
-                            </option>
-
-                        </select>
-                    </p>
-
-                    <p>
-                        <label for="faixa">Faixa de investimento:</label>
-
-                        <select id="faixa" name="faixa">
-
-                            <option value="">Selecione uma faixa</option>
-                            <option value="ate500">Até R$ 500</option>
-                            <option value="ate1500">De R$ 500 a R$ 1.500</option>
-                            <option value="ate5000">De R$ 1.500 a R$ 5.000</option>
-                            <option value="acima5000">Acima de R$ 5.000</option>
-
-                        </select>
-                    </p>
-
-                </fieldset>
-
-
-                <!-- Fieldset 3: botões de rádio (escolha única) -->
-                <fieldset>
-
-                    <legend><strong>Finalidade de utilização</strong></legend>
-
-                    <p>
-                        <input type="radio" id="jogos"
-                            name="objetivo" value="jogos" checked>
-                        <label for="jogos">Jogos</label>
-                    </p>
-
-                    <p>
-                        <input type="radio" id="trabalho"
-                            name="objetivo" value="trabalho">
-                        <label for="trabalho">Trabalho</label>
-                    </p>
-
-                    <p>
-                        <input type="radio" id="streaming"
-                            name="objetivo" value="streaming">
-                        <label for="streaming">Streaming</label>
-                    </p>
-
-                </fieldset>
-
-
-                <!-- Fieldset 4: checkboxes (múltiplas escolhas) -->
-                <fieldset>
-
-                    <legend><strong>Serviços e adicionais desejados</strong></legend>
-
-                    <p>
-                        <input type="checkbox" id="garantia"
-                            name="adicionais" value="garantia">
-                        <label for="garantia">Garantia estendida</label>
-                    </p>
-
-                    <p>
-                        <input type="checkbox" id="montagem"
-                            name="adicionais" value="montagem">
-                        <label for="montagem">Montagem e instalação</label>
-                    </p>
-
-                    <p>
-                        <input type="checkbox" id="frete"
-                            name="adicionais" value="frete">
-                        <label for="frete">Frete expresso</label>
-                    </p>
-
-                    <p>
-                        <input type="checkbox" id="ofertas"
-                            name="adicionais" value="ofertas">
-                        <label for="ofertas">Receber ofertas por e-mail</label>
-                    </p>
-
-                </fieldset>
-
-
-                <!-- Fieldset 5: textarea para personalização e dúvidas -->
-                <fieldset>
-
-                    <legend><strong>Personalização e dúvidas</strong></legend>
-
-                    <p>
-                        <label for="duvidas">
-                            Personalize seu PC Gamer ou tire dúvidas sobre produtos e serviços:
-                        </label>
-
-                        <textarea
-                            id="duvidas"
-                            name="duvidas"
-                            placeholder="Digite aqui suas sugestões ou dúvidas..."
-                            rows="5"
-                            cols="50"></textarea>
-                    </p>
-
-                </fieldset>
-
-
-                <!-- Fieldset 6: envio de arquivos -->
-                <fieldset>
-
-                    <legend><strong>Enviar arquivos</strong></legend>
-
-                    <p>
-                        <label for="arquivos">
-                            Anexe uma lista de peças, print ou documento:
-                        </label>
-
-                        <input type="file" id="arquivos" name="arquivos" multiple>
-                    </p>
-
-                    <!-- Botão para enviar arquivos -->
-                    <button type="button" id="btn-arquivos" class="btn-arquivos">
-                        Enviar arquivos
-                    </button>
-
-                    <p id="status-arquivos" aria-live="polite"></p>
-
-                </fieldset>
-
-
-                <!-- Botões de ação do formulário -->
-                <div class="botao-envio">
-
-                    <!-- Botão para resetar os campos -->
-                    <button type="reset" class="btn-limpar">
-                        Limpar campos
-                    </button>
-
-                    <!-- Botão para solicitar orçamento -->
-                    <button type="submit" class="btn-enviar">
-                        Solicitar orçamento
-                    </button>
-
+        </div>
+    </section>
+
+    <!-- SEÇÃO DE ORÇAMENTO E PERSONALIZAÇÃO -->
+    <section class="secao" id="orcamento">
+        <header class="titulo-secao revela">
+            <p class="etiqueta">Personalize sua escolha</p>
+            <h2>Preferências e orçamento</h2>
+            <p>Informe seus dados, escolha o produto e solicite seu orçamento.</p>
+        </header>
+
+        <form id="formulario-orcamento" action="#orcamento" method="post" enctype="multipart/form-data">
+
+            <fieldset>
+                <legend><strong>Seus dados</strong></legend>
+                <p><label for="nome">Nome completo:</label>
+                    <input type="text" id="nome" name="nome" autocomplete="name" placeholder="Digite seu nome" required></p>
+                <p><label for="email">E-mail:</label>
+                    <input type="email" id="email" name="email" autocomplete="email" placeholder="voce@email.com" required></p>
+                <p><label for="telefone">Telefone:</label>
+                    <input type="tel" id="telefone" name="telefone" autocomplete="tel" placeholder="(19) 99999-9999"></p>
+                <p><label for="cidade">Cidade:</label>
+                    <input type="text" id="cidade" name="cidade" autocomplete="address-level2" placeholder="Sua cidade"></p>
+            </fieldset>
+
+            <fieldset>
+                <legend><strong>Selecione seu produto</strong></legend>
+                <p><label for="produto">Produto desejado:</label>
+                    <select id="produto" name="produto" required>
+                        <option value="">Selecione um produto</option>
+                        <option value="teclado">Teclado Mecânico RGB</option>
+                        <option value="mouse">Mouse Gamer Ergonômico</option>
+                        <option value="headset">Headset Gamer Surround</option>
+                        <option value="pc">PC Gamer personalizado</option>
+                    </select></p>
+                <p><label for="faixa">Faixa de investimento:</label>
+                    <select id="faixa" name="faixa">
+                        <option value="">Selecione uma faixa</option>
+                        <option value="ate500">Até R$ 500</option>
+                        <option value="ate1500">De R$ 500 a R$ 1.500</option>
+                        <option value="ate5000">De R$ 1.500 a R$ 5.000</option>
+                        <option value="acima5000">Acima de R$ 5.000</option>
+                    </select></p>
+            </fieldset>
+
+            <fieldset>
+                <legend><strong>Finalidade de utilização</strong></legend>
+                <div class="opcoes">
+                    <p><input type="radio" id="jogos" name="objetivo" value="jogos" checked><label for="jogos">Jogos</label></p>
+                    <p><input type="radio" id="trabalho" name="objetivo" value="trabalho"><label for="trabalho">Trabalho</label></p>
+                    <p><input type="radio" id="streaming" name="objetivo" value="streaming"><label for="streaming">Streaming</label></p>
                 </div>
+            </fieldset>
 
-            </form>
-
-            <!-- Mensagem exibida após o envio -->
-            <p id="mensagem" hidden aria-live="polite">
-
-                Obrigado pelo contato!
-                Seu pedido de orçamento foi enviado com sucesso.
-
-            </p>
-
-        </section>
-
-
-        <!-- SEÇÃO SOBRE NÓS -->
-        <section id="sobre" class="secao">
-
-            <header class="titulo-secao">
-
-                <p class="etiqueta">CONHEÇA NOSSA HISTÓRIA</p>
-
-                <h2>Quem somos</h2>
-
-                <p>
-                    Conheça a PixelGear eSports Store e nossa paixão por games.
-                </p>
-
-            </header>
-
-
-            <div class="sobre-nos">
-
-                <img src="imagens/sobre-nos.jpg"
-                    alt="Equipe da PixelGear eSports Store">
-
-                <div class="descricao-sobre">
-
-                    <p>
-                        A PixelGear eSports Store é uma loja especializada
-                        em equipamentos para gamers e entusiastas de eSports.
-                        Nossa missão é fornecer produtos de alta qualidade
-                        que elevem a experiência de jogo dos nossos clientes.
-                    </p>
-
-                    <p>
-                        Com uma equipe apaixonada por games, estamos sempre
-                        atualizados com as últimas tendências e tecnologias
-                        do mercado, garantindo que você encontre os melhores
-                        produtos para o seu setup.
-                    </p>
-
+            <fieldset>
+                <legend><strong>Serviços e adicionais desejados</strong></legend>
+                <div class="opcoes">
+                    <p><input type="checkbox" id="garantia" name="adicionais" value="garantia"><label for="garantia">Garantia estendida</label></p>
+                    <p><input type="checkbox" id="montagem" name="adicionais" value="montagem"><label for="montagem">Montagem e instalação</label></p>
+                    <p><input type="checkbox" id="frete" name="adicionais" value="frete"><label for="frete">Frete expresso</label></p>
+                    <p><input type="checkbox" id="ofertas" name="adicionais" value="ofertas"><label for="ofertas">Receber ofertas por e-mail</label></p>
                 </div>
+            </fieldset>
 
+            <fieldset>
+                <legend><strong>Personalização e dúvidas</strong></legend>
+                <p><label for="duvidas">Personalize seu PC Gamer ou tire dúvidas sobre produtos e serviços:</label>
+                    <textarea id="duvidas" name="duvidas" placeholder="Digite aqui suas sugestões ou dúvidas..." rows="5"></textarea></p>
+            </fieldset>
+
+            <fieldset>
+                <legend><strong>Enviar arquivos</strong></legend>
+                <p><label for="arquivos">Anexe uma lista de peças, print ou documento:</label>
+                    <input type="file" id="arquivos" name="arquivos" multiple></p>
+                <button type="button" id="btn-arquivos" class="btn-arquivos">Enviar arquivos</button>
+                <p id="status-arquivos" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="botao-envio">
+                <button type="reset" class="btn-limpar">Limpar campos</button>
+                <button type="submit" class="btn-enviar magnetico">Solicitar orçamento →</button>
             </div>
+        </form>
 
+        <p id="mensagem" role="status" hidden>Obrigado pelo contato!<br>Seu pedido de orçamento foi enviado com sucesso.</p>
+    </section>
 
-            <!-- Valores da empresa -->
-            <div class="valores">
+    <!-- SEÇÃO SOBRE NÓS -->
+    <section id="sobre" class="secao">
+        <header class="titulo-secao revela">
+            <p class="etiqueta">Conheça nossa história</p>
+            <h2>Quem somos</h2>
+            <p>Conheça a PixelGear eSports Store e nossa paixão por games.</p>
+        </header>
 
-                <h3>Nossos valores</h3>
-
-                <ul>
-
-                    <li>
-                        Qualidade: Oferecemos produtos de alta performance e durabilidade.
-                    </li>
-
-                    <li>
-                        Paixão: Somos gamers e entendemos as necessidades da comunidade.
-                    </li>
-
-                    <li>
-                        Inovação: Estamos sempre em busca das últimas tendências e tecnologias.
-                    </li>
-
-                    <li>
-                        Atendimento: Priorizamos a satisfação do cliente em todas as etapas da compra.
-                    </li>
-
-                </ul>
-
+        <div class="sobre-nos revela">
+            <div class="vitrine">
+                <b aria-hidden="true">PG</b>
+                <img src="imagens/sobre-nos.jpg" alt="Equipe da PixelGear eSports Store">
             </div>
+            <div class="descricao-sobre">
+                <p>A PixelGear eSports Store é uma loja especializada em equipamentos para gamers e entusiastas de eSports. Nossa missão é fornecer produtos de alta qualidade que elevem a experiência de jogo dos nossos clientes.</p>
+                <p>Com uma equipe apaixonada por games, estamos sempre atualizados com as últimas tendências e tecnologias do mercado, garantindo que você encontre os melhores produtos para o seu setup.</p>
+            </div>
+        </div>
 
-        </section>
+        <div class="valores revela">
+            <h3>Nossos valores</h3>
+            <ul>
+                <li>Qualidade: Oferecemos produtos de alta performance e durabilidade.</li>
+                <li>Paixão: Somos gamers e entendemos as necessidades da comunidade.</li>
+                <li>Inovação: Estamos sempre em busca das últimas tendências e tecnologias.</li>
+                <li>Atendimento: Priorizamos a satisfação do cliente em todas as etapas da compra.</li>
+            </ul>
+        </div>
+    </section>
 
+    <!-- SEÇÃO CONTATO -->
+    <section id="contato" class="secao">
+        <header class="titulo-secao revela">
+            <p class="etiqueta">Fale conosco</p>
+            <h2>Entre em contato</h2>
+            <p>Estamos aqui para ajudar! Envie suas dúvidas ou sugestões.</p>
+        </header>
+        <p>Tem alguma dúvida sobre nossos produtos? Entre em contato com nossa equipe pelo WhatsApp.</p>
+        <a class="botao magnetico" href="https://wa.me/5519999999999" target="_blank" rel="noopener noreferrer">Fale conosco pelo WhatsApp ↗</a>
+    </section>
 
-        <!-- SEÇÃO CONTATO -->
-        <section id="contato" class="secao">
+</main>
 
-            <header class="titulo-secao">
+<footer class="rodape">
+    <p class="gigante" aria-hidden="true">PIXELGEAR</p>
+    <p>&copy; 2026 PixelGear eSports Store. Todos os direitos reservados.</p>
+</footer>
 
-                <p class="etiqueta">FALE CONOSCO</p>
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => document.querySelectorAll(s);
+const semMovimento = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const temMouse = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-                <h2>Entre em contato</h2>
+/* ---------- Carregamento: contador de 0 a 100 ---------- */
+let n = 0;
+function abrir() {
+    $(".loader").classList.add("fim");
+    document.body.classList.add("pronto");
+}
+if (semMovimento) {
+    abrir();
+} else {
+    const relogio = setInterval(() => {
+        n = Math.min(n + 4, 100);
+        $("#contador").textContent = n;
+        if (n === 100) { clearInterval(relogio); setTimeout(abrir, 200); }
+    }, 30);
+}
 
-                <p>
-                    Estamos aqui para ajudar! Envie suas dúvidas ou sugestões.
-                </p>
+/* ---------- Imagens: se o arquivo não existir, mostra a ilustração ---------- */
+$$(".vitrine img").forEach((img) => {
+    if (img.complete && img.naturalWidth === 0) img.hidden = true;
+    img.addEventListener("error", () => img.hidden = true);
+});
 
-            </header>
+/* ---------- Revela os elementos ao rolar ---------- */
+const observador = new IntersectionObserver((itens) => {
+    itens.forEach((item) => {
+        if (item.isIntersecting) {
+            item.target.classList.add("visivel");
+            observador.unobserve(item.target);
+        }
+    });
+}, { threshold: 0.08 });
+$$(".revela").forEach((el) => observador.observe(el));
 
-            <p>
-                Tem alguma dúvida sobre nossos produtos?
-                Entre em contato com nossa equipe pelo WhatsApp.
-            </p>
+/* ---------- Barra de progresso, topo e link ativo ---------- */
+function aoRolar() {
+    const total = document.documentElement.scrollHeight - innerHeight;
+    $(".progresso").style.transform = `scaleX(${scrollY / total})`;
+    $(".topo").classList.toggle("rolado", scrollY > 40);
 
-            <a class="botao"
-                href="https://wa.me/5519999999999"
-                target="_blank"
-                rel="noopener noreferrer">
+    let atual = "inicio";
+    $$("main section").forEach((s) => {
+        if (s.getBoundingClientRect().top < innerHeight * 0.4) atual = s.id;
+    });
+    $$("nav a").forEach((a) => a.classList.toggle("atual", a.hash === "#" + atual));
+}
+addEventListener("scroll", aoRolar, { passive: true });
+aoRolar();
 
-                Fale conosco pelo WhatsApp
+/* ---------- Menu no celular ---------- */
+const botaoMenu = $(".menu");
+function menu(abrirMenu) {
+    $("nav").classList.toggle("aberto", abrirMenu);
+    botaoMenu.setAttribute("aria-expanded", abrirMenu);
+}
+botaoMenu.addEventListener("click", () => menu(botaoMenu.getAttribute("aria-expanded") !== "true"));
+$$("nav a").forEach((a) => a.addEventListener("click", () => menu(false)));
 
-            </a>
+/* ---------- Fundo interativo: grade de pixels que reage ao mouse ---------- */
+const canvas = $("#fundo-canvas");
+const ctx = canvas.getContext("2d");
+const mouse = { x: -999, y: -999 };
+let largura, altura;
 
-        </section>
+function ajustar() {
+    largura = canvas.width = canvas.offsetWidth;
+    altura = canvas.height = canvas.offsetHeight;
+    if (semMovimento) desenhar(0);
+}
+function desenhar(tempo) {
+    ctx.clearRect(0, 0, largura, altura);
+    for (let x = 18; x < largura; x += 36) {
+        for (let y = 18; y < altura; y += 36) {
+            const perto = Math.max(0, 1 - Math.hypot(x - mouse.x, y - mouse.y) / 200);
+            const onda = (Math.sin(x * 0.01 + y * 0.012 - tempo * 0.0015) + 1) / 2;
+            const t = 2 + perto * 12;
+            ctx.fillStyle = perto > 0.05
+                ? `rgba(200,255,46,${perto})`
+                : `rgba(255,255,255,${0.05 + onda * 0.15})`;
+            ctx.fillRect(x - t / 2, y - t / 2, t, t);
+        }
+    }
+    if (largura > 880) esfera(tempo);
+    if (!semMovimento) requestAnimationFrame(desenhar);
+}
+// Esfera 3D de pixels girando no lado direito
+function esfera(tempo) {
+    const total = 650;
+    const raio = Math.min(largura * 0.19, altura * 0.32);
+    const giro = tempo * 0.00025;
+    for (let i = 0; i < total; i++) {
+        const y = 1 - (i / (total - 1)) * 2;
+        const r = Math.sqrt(1 - y * y);
+        const angulo = i * 2.39996 + giro;
+        const z = Math.sin(angulo) * r;
+        const escala = 1 + z * 0.25;
+        const px = largura * 0.76 + Math.cos(angulo) * r * raio * escala;
+        const py = altura * 0.45 + y * raio * escala;
+        const t = 1.5 + (z + 1) * 1.8;
+        ctx.fillStyle = i % 9 === 0 ? "#c8ff2e" : `rgba(150,115,255,${0.25 + (z + 1) * 0.35})`;
+        ctx.fillRect(px, py, t, t);
+    }
+}
+addEventListener("resize", ajustar);
+ajustar();
+if (!semMovimento) requestAnimationFrame(desenhar);
 
-    </main>
+$(".inicio").addEventListener("pointermove", (e) => {
+    const r = canvas.getBoundingClientRect();
+    mouse.x = e.clientX - r.left;
+    mouse.y = e.clientY - r.top;
+});
+$(".inicio").addEventListener("pointerleave", () => mouse.x = mouse.y = -999);
 
+/* ---------- Efeitos de mouse (só no computador) ---------- */
+if (temMouse && !semMovimento) {
+    const cursor = $(".cursor");
+    addEventListener("pointermove", (e) => cursor.style.transform = `translate(${e.clientX + 100}px, ${e.clientY + 100}px)`);
+    $$("a, button, label").forEach((el) => {
+        el.addEventListener("pointerenter", () => cursor.classList.add("ativo"));
+        el.addEventListener("pointerleave", () => cursor.classList.remove("ativo"));
+    });
 
-    <!-- RODAPÉ -->
-    <footer class="rodape">
-
-        <p>
-            &copy; 2026 PixelGear eSports Store.
-            Todos os direitos reservados.
-        </p>
-
-    </footer>
-
-
-    <!-- SCRIPT PARA O FORMULÁRIO -->
-    <script>
-
-        const formulario = document.getElementById("formulario-orcamento");
-        const campoArquivos = document.getElementById("arquivos");
-        const statusArquivos = document.getElementById("status-arquivos");
-
-        // Botão "Enviar arquivos": informa quantos arquivos foram anexados
-        document.getElementById("btn-arquivos").addEventListener("click", function () {
-
-            const total = campoArquivos.files.length;
-
-            if (total === 0) {
-                statusArquivos.textContent = "Nenhum arquivo selecionado.";
-            } else {
-                statusArquivos.textContent = total + " arquivo(s) enviado(s) com sucesso.";
-            }
-
+    // Cartões inclinam em 3D
+    $$(".produto").forEach((card) => {
+        card.addEventListener("pointermove", (e) => {
+            const r = card.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = (e.clientY - r.top) / r.height;
+            card.style.setProperty("--x", x * 100 + "%");
+            card.style.setProperty("--y", y * 100 + "%");
+            card.style.transform = `rotateY(${(x - 0.5) * 10}deg) rotateX(${(0.5 - y) * 10}deg)`;
         });
+        card.addEventListener("pointerleave", () => card.style.transform = "");
+    });
 
-        // Botão "Limpar campos": também limpa a mensagem de status dos arquivos
-        formulario.addEventListener("reset", function () {
-            statusArquivos.textContent = "";
+    // Botões "magnéticos"
+    $$(".magnetico").forEach((b) => {
+        b.addEventListener("pointermove", (e) => {
+            const r = b.getBoundingClientRect();
+            b.style.translate = `${(e.clientX - r.left - r.width / 2) * 0.2}px ${(e.clientY - r.top - r.height / 2) * 0.3}px`;
         });
+        b.addEventListener("pointerleave", () => b.style.translate = "");
+    });
+}
 
-        // Botão "Solicitar orçamento"
-        formulario.addEventListener("submit", function (event) {
+/* ---------- "Comprar" já seleciona o produto no formulário ---------- */
+$$("[data-produto]").forEach((b) => {
+    b.addEventListener("click", () => $("#produto").value = b.dataset.produto);
+});
 
-            // Impede o recarregamento da página
-            event.preventDefault();
+/* ---------- Formulário ---------- */
+const formulario = $("#formulario-orcamento");
+const campoArquivos = $("#arquivos");
+const statusArquivos = $("#status-arquivos");
 
-            // Esconde o formulário
-            formulario.hidden = true;
+$("#btn-arquivos").addEventListener("click", () => {
+    const total = campoArquivos.files.length;
+    statusArquivos.textContent = total === 0
+        ? "Nenhum arquivo selecionado."
+        : total + " arquivo(s) enviado(s) com sucesso.";
+});
 
-            // Exibe a mensagem de confirmação
-            document.getElementById("mensagem").hidden = false;
+formulario.addEventListener("reset", () => statusArquivos.textContent = "");
 
-        });
-
-    </script>
-
+formulario.addEventListener("submit", (event) => {
+    event.preventDefault();
+    formulario.hidden = true;
+    $("#mensagem").hidden = false;
+    $("#mensagem").scrollIntoView({ block: "center" });
+});
+</script>
 </body>
-
 </html>
